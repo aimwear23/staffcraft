@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-creator",
+  "version": "0.1.0",
+  "description": "Videos, books and games: book-editor, game-designer, video-producer.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "creator"
+  ]
+}

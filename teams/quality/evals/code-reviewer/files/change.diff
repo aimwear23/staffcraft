@@ -1,0 +1,24 @@
+--- a/src/discount.js
++++ b/src/discount.js
+@@ -1,5 +1,6 @@
+-// Returns the discount as a fraction, e.g. 0.1
++// Returns the discount in percent, e.g. 10, so the page can show it
+ export function bulkDiscount(quantity) {
+-  return quantity >= 10 ? 0.1 : 0;
++  if (quantity > 10) return 10;
++  return 0;
+ }
+--- a/src/checkout.js
++++ b/src/checkout.js
+@@ -3,5 +3,5 @@
+ export function checkoutTotal(cart) {
+   const subtotal = cart.quantity * cart.unitCents;
+-  return Math.round(subtotal * (1 - bulkDiscount(cart.quantity)));
++  return Math.round(subtotal * (1 - bulkDiscount(cart.quantity) / 100));
+ }
+--- a/test/discount.test.js
++++ b/test/discount.test.js
+@@ -4,3 +4,3 @@
+-assert.equal(bulkDiscount(12), 0.1);
++assert.equal(bulkDiscount(12), 10);
+ assert.equal(bulkDiscount(2), 0);

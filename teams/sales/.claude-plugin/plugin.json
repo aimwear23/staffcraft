@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-sales",
+  "version": "0.1.0",
+  "description": "From first message to signed: deal-reviewer, outreach-writer, proposal-writer, prospect-researcher.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "sales"
+  ]
+}

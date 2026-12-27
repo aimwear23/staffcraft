@@ -1,0 +1,3 @@
+The export sometimes repeats a row when an order is edited.
+Orders by "internal-test" are ours.
+Revenue means paid orders. Refunded and cancelled ones don't count.

@@ -1,0 +1,72 @@
+{
+  "name": "staffcraft",
+  "owner": {
+    "name": "aimwear23"
+  },
+  "metadata": {
+    "description": "A staff of AI agents, with tests.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "staffcraft",
+      "source": "./teams/staffcraft",
+      "description": "All 52 staffcraft agents in 11 teams, with a skill that picks and chains them."
+    },
+    {
+      "name": "staffcraft-engineering",
+      "source": "./teams/engineering",
+      "description": "Design and build software: ai-engineer, backend-engineer, database-engineer, frontend-engineer, mobile-engineer, platform-engineer, software-architect, technical-writer."
+    },
+    {
+      "name": "staffcraft-quality",
+      "source": "./teams/quality",
+      "description": "Find what is broken before users do: accessibility-auditor, code-reviewer, debugger, performance-engineer, release-gatekeeper, test-engineer."
+    },
+    {
+      "name": "staffcraft-security",
+      "source": "./teams/security",
+      "description": "Weaknesses, personal data and incidents: incident-commander, privacy-reviewer, security-reviewer, threat-modeler."
+    },
+    {
+      "name": "staffcraft-data",
+      "source": "./teams/data",
+      "description": "Numbers you can act on: data-analyst, data-engineer, experiment-analyst, sql-reviewer."
+    },
+    {
+      "name": "staffcraft-product",
+      "source": "./teams/product",
+      "description": "Decide what to build, and check the plan: feedback-analyst, product-manager, spec-reviewer, user-researcher."
+    },
+    {
+      "name": "staffcraft-design",
+      "source": "./teams/design",
+      "description": "Screens, words and brand: brand-designer, design-reviewer, interface-designer, ux-writer."
+    },
+    {
+      "name": "staffcraft-marketing",
+      "source": "./teams/marketing",
+      "description": "Be found, understood and chosen: copywriter, email-marketer, paid-ads-analyst, positioning-strategist, seo-specialist, social-media-manager."
+    },
+    {
+      "name": "staffcraft-sales",
+      "source": "./teams/sales",
+      "description": "From first message to signed: deal-reviewer, outreach-writer, proposal-writer, prospect-researcher."
+    },
+    {
+      "name": "staffcraft-support",
+      "source": "./teams/support",
+      "description": "Answers customers can use: churn-analyst, help-center-writer, support-responder."
+    },
+    {
+      "name": "staffcraft-operations",
+      "source": "./teams/operations",
+      "description": "Plans, money, contracts, people: contract-reader, finance-analyst, hiring-partner, meeting-recorder, process-writer, project-planner."
+    },
+    {
+      "name": "staffcraft-creator",
+      "source": "./teams/creator",
+      "description": "Videos, books and games: book-editor, game-designer, video-producer."
+    }
+  ]
+}

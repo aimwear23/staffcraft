@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-product",
+  "version": "0.1.0",
+  "description": "Decide what to build, and check the plan: feedback-analyst, product-manager, spec-reviewer, user-researcher.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "product"
+  ]
+}

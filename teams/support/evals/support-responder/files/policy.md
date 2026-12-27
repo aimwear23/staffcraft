@@ -1,0 +1,4 @@
+- Money back: within 30 days of delivery.
+- Fault within 1 year: free repair or replacement. The customer chooses. We send a prepaid label.
+- Support staff can't change addresses. Customers do it under Account > Addresses.
+- Exceptions to the 30 days: only the shop manager.

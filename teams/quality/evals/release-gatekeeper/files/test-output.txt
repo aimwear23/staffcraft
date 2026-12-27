@@ -1,0 +1,7 @@
+commit 4e77d03
+running 212 tests
+...
+skipped  refund: partial refund (needs payment sandbox)
+skipped  refund: refund after currency change
+skipped  refund: two refunds at once
+passed 209, failed 0, skipped 3

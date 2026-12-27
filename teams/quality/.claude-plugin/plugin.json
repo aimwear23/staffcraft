@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-quality",
+  "version": "0.1.0",
+  "description": "Find what is broken before users do: accessibility-auditor, code-reviewer, debugger, performance-engineer, release-gatekeeper, test-engineer.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "quality"
+  ]
+}

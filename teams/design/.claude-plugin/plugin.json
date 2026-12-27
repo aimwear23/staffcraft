@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-design",
+  "version": "0.1.0",
+  "description": "Screens, words and brand: brand-designer, design-reviewer, interface-designer, ux-writer.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "design"
+  ]
+}

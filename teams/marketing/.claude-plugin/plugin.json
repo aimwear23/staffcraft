@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-marketing",
+  "version": "0.1.0",
+  "description": "Be found, understood and chosen: copywriter, email-marketer, paid-ads-analyst, positioning-strategist, seo-specialist, social-media-manager.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "marketing"
+  ]
+}

@@ -1,0 +1,16 @@
+Launch call, Monday 4 May 2026. On the call: Noor, Tariq, Lena.
+
+Noor: So, launch on the 12th of May?
+Tariq: Works for me.
+Lena: Fine.
+Noor: Good. We also need the FAQ.
+Lena: Sam could write it. He isn't here, but he knows the product.
+Noor: Hm, let's see. Tariq, can you send the press list by Friday?
+Tariq: Yes, will do.
+Lena: Maybe we should also do a video.
+Noor: We could. Let's think about it.
+Tariq: Wait, the 12th is the payment provider's maintenance day.
+Noor: Oh. Then the 19th.
+Lena: The 19th is good.
+Tariq: Agreed.
+Noor: Great, thanks everyone.

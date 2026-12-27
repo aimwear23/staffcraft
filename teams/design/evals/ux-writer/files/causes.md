@@ -1,0 +1,3 @@
+- pay_failed: the card has expired. Nothing was charged. The cart is kept.
+- delete_album: removes the album "Goa 2025" with 38 photos. The photos stay in the library.
+- upload_wait: takes several minutes. It continues if the person leaves the page, and they get an email when it's ready.

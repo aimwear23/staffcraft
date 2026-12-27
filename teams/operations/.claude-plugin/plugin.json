@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-operations",
+  "version": "0.1.0",
+  "description": "Plans, money, contracts, people: contract-reader, finance-analyst, hiring-partner, meeting-recorder, process-writer, project-planner.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "operations"
+  ]
+}

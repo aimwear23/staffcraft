@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-security",
+  "version": "0.1.0",
+  "description": "Weaknesses, personal data and incidents: incident-commander, privacy-reviewer, security-reviewer, threat-modeler.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "security"
+  ]
+}

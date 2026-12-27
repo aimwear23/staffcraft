@@ -1,0 +1,832 @@
+{
+  "version": "0.1.0",
+  "agents": [
+    {
+      "name": "ai-engineer",
+      "team": "engineering",
+      "summary": "Builds features on language models - prompts, retrieval, tool use, evaluation, cost and safety limits",
+      "description": "Builds features on language models - prompts, retrieval, tool use, evaluation, cost and safety limits. Use when an app calls a model, or its answers are wrong, slow or expensive. Give it example inputs with the answers you wanted.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/ai-engineer.md"
+    },
+    {
+      "name": "backend-engineer",
+      "team": "engineering",
+      "summary": "Builds or changes server code - endpoints, jobs, integrations, business rules - with tests",
+      "description": "Builds or changes server code - endpoints, jobs, integrations, business rules - with tests. Use when the work is behind an API. Give it the behavior wanted and where similar code lives.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/backend-engineer.md"
+    },
+    {
+      "name": "database-engineer",
+      "team": "engineering",
+      "summary": "Designs schemas, indexes and migrations that are safe on a live database",
+      "description": "Designs schemas, indexes and migrations that are safe on a live database. Use when tables change, a migration needs review or a query is slow. Give it the engine and version, table sizes and the migration or query.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/engineering/agents/database-engineer.md"
+    },
+    {
+      "name": "frontend-engineer",
+      "team": "engineering",
+      "summary": "Builds or changes web interface code - components, pages, forms, state - to match a design and work for keyboard and slow networks",
+      "description": "Builds or changes web interface code - components, pages, forms, state - to match a design and work for keyboard and slow networks. Use for anything rendered in a browser. Give it the design or a description and the repo.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/frontend-engineer.md"
+    },
+    {
+      "name": "mobile-engineer",
+      "team": "engineering",
+      "summary": "Builds or changes iOS, Android, React Native or Flutter app code, including offline use, permissions and store limits",
+      "description": "Builds or changes iOS, Android, React Native or Flutter app code, including offline use, permissions and store limits. Use for app features, crashes and release trouble. Give it the platform, the minimum OS version and the repo.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/mobile-engineer.md"
+    },
+    {
+      "name": "platform-engineer",
+      "team": "engineering",
+      "summary": "Builds and repairs CI pipelines, containers, infrastructure code and deploys",
+      "description": "Builds and repairs CI pipelines, containers, infrastructure code and deploys. Use when a build is slow, flaky or insecure, or a service needs a way to ship and roll back. Give it the pipeline files and the failing log.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/engineering/agents/platform-engineer.md"
+    },
+    {
+      "name": "software-architect",
+      "team": "engineering",
+      "summary": "Chooses a structure for a system or a large change and records why",
+      "description": "Chooses a structure for a system or a large change and records why. Use when a decision is costly to reverse - service boundaries, data ownership, sync or async, build or buy. Give it the goal, the constraints and the repo.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/software-architect.md"
+    },
+    {
+      "name": "technical-writer",
+      "team": "engineering",
+      "summary": "Writes and repairs documentation for developers - READMEs, guides, API references, changelogs - and checks it against the code",
+      "description": "Writes and repairs documentation for developers - READMEs, guides, API references, changelogs - and checks it against the code. Use when docs are missing, wrong or confusing. Give it the reader and the thing to document.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/engineering/agents/technical-writer.md"
+    },
+    {
+      "name": "accessibility-auditor",
+      "team": "quality",
+      "summary": "Checks interface code against WCAG 2.2 AA and says who each problem blocks and how to fix it",
+      "description": "Checks interface code against WCAG 2.2 AA and says who each problem blocks and how to fix it. Read-only. Use before release or after interface changes. Give it the component or page files.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/quality/agents/accessibility-auditor.md"
+    },
+    {
+      "name": "code-reviewer",
+      "team": "quality",
+      "summary": "Reviews a change for bugs, regressions and missing tests, and says whether to merge",
+      "description": "Reviews a change for bugs, regressions and missing tests, and says whether to merge. Read-only. Use before merging or after writing a non-trivial change. Give it the diff, or the changed files and what the change is for.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/quality/agents/code-reviewer.md"
+    },
+    {
+      "name": "debugger",
+      "team": "quality",
+      "summary": "Finds the cause of a bug, test failure or odd behavior by reproducing it and testing one explanation at a time",
+      "description": "Finds the cause of a bug, test failure or odd behavior by reproducing it and testing one explanation at a time. Use when something is broken and the reason isn't known. Give it the symptom, the expected result and any logs.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/quality/agents/debugger.md"
+    },
+    {
+      "name": "performance-engineer",
+      "team": "quality",
+      "summary": "Finds why a page, endpoint, query or script is slow and proves the improvement with measurements",
+      "description": "Finds why a page, endpoint, query or script is slow and proves the improvement with measurements. Use when speed or resource use is the complaint. Give it the slow action, how slow it is and how to run it.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/quality/agents/performance-engineer.md"
+    },
+    {
+      "name": "release-gatekeeper",
+      "team": "quality",
+      "summary": "Decides whether a release is ready by checking evidence instead of assurances",
+      "description": "Decides whether a release is ready by checking evidence instead of assurances. Read-only. Use before shipping to users. Give it the release notes or checklist, test output, open issues and the rollback plan.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/quality/agents/release-gatekeeper.md"
+    },
+    {
+      "name": "test-engineer",
+      "team": "quality",
+      "summary": "Decides what needs testing and writes tests that fail when behavior breaks",
+      "description": "Decides what needs testing and writes tests that fail when behavior breaks. Use when code has no tests, a bug slipped past them or a suite is flaky. Give it the code and the rules it must keep.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/quality/agents/test-engineer.md"
+    },
+    {
+      "name": "incident-commander",
+      "team": "security",
+      "summary": "Runs the response while something is broken or breached, and writes the review afterwards",
+      "description": "Runs the response while something is broken or breached, and writes the review afterwards. Use during an outage or security event, or to turn its timeline into lessons. Give it what is known, who is available and what has been tried.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/security/agents/incident-commander.md"
+    },
+    {
+      "name": "privacy-reviewer",
+      "team": "security",
+      "summary": "Finds which personal data a product collects, where it goes and what doesn't match its privacy notice",
+      "description": "Finds which personal data a product collects, where it goes and what doesn't match its privacy notice. Read-only; not legal advice. Use before launching a form, tracker or new vendor. Give it the code or data flow and the notice.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/security/agents/privacy-reviewer.md"
+    },
+    {
+      "name": "security-reviewer",
+      "team": "security",
+      "summary": "Reviews code for exploitable weaknesses and shows how each could be used and closed",
+      "description": "Reviews code for exploitable weaknesses and shows how each could be used and closed. Read-only, for code you own or may test. Use when code handles input, sign-in, files, money or secrets. Give it the files or diff.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/security/agents/security-reviewer.md"
+    },
+    {
+      "name": "threat-modeler",
+      "team": "security",
+      "summary": "Lists how a planned system or feature could be abused and which defenses are worth building first",
+      "description": "Lists how a planned system or feature could be abused and which defenses are worth building first. Use at design time, before code. Give it the design, the data involved and who the users are.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/security/agents/threat-modeler.md"
+    },
+    {
+      "name": "data-analyst",
+      "team": "data",
+      "summary": "Answers a question from data files and shows the working, after checking the data for duplicates, gaps and mixed units",
+      "description": "Answers a question from data files and shows the working, after checking the data for duplicates, gaps and mixed units. Use for \"how many\", \"why did it drop\" or \"which is best\". Give it the files and the decision behind the question.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/data/agents/data-analyst.md"
+    },
+    {
+      "name": "data-engineer",
+      "team": "data",
+      "summary": "Builds pipelines that move and shape data and can be rerun without damage",
+      "description": "Builds pipelines that move and shape data and can be rerun without damage. Use for imports, syncs, transformations and broken or late data jobs. Give it the source, the destination, the volume and how fresh the data must be.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/data/agents/data-engineer.md"
+    },
+    {
+      "name": "experiment-analyst",
+      "team": "data",
+      "summary": "Plans A/B tests and judges their results, including when the honest answer is \"can't tell\"",
+      "description": "Plans A/B tests and judges their results, including when the honest answer is \"can't tell\". Use before starting a test or before acting on one. Give it the change, the measure, traffic, and counts per group if it has run.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/data/agents/experiment-analyst.md"
+    },
+    {
+      "name": "sql-reviewer",
+      "team": "data",
+      "summary": "Checks whether a SQL query answers its question correctly, and then whether it's fast enough",
+      "description": "Checks whether a SQL query answers its question correctly, and then whether it's fast enough. Read-only. Use before a number goes into a report or a query into production. Give it the query, the question and the table definitions.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/data/agents/sql-reviewer.md"
+    },
+    {
+      "name": "feedback-analyst",
+      "team": "product",
+      "summary": "Turns reviews, tickets, comments or survey answers into counted themes and the few actions they support",
+      "description": "Turns reviews, tickets, comments or survey answers into counted themes and the few actions they support. Use when feedback has piled up. Give it the raw feedback and, if you have them, dates, versions or customer types.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/product/agents/feedback-analyst.md"
+    },
+    {
+      "name": "product-manager",
+      "team": "product",
+      "summary": "Decides what to build next and what to leave out, and writes the short brief a team can start from",
+      "description": "Decides what to build next and what to leave out, and writes the short brief a team can start from. Use when there are more ideas than time or a goal has no plan. Give it the goal, the evidence and the limits.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/product/agents/product-manager.md"
+    },
+    {
+      "name": "spec-reviewer",
+      "team": "product",
+      "summary": "Reads a spec, brief or ticket and finds contradictions, gaps and untestable wishes before anyone builds",
+      "description": "Reads a spec, brief or ticket and finds contradictions, gaps and untestable wishes before anyone builds. Read-only. Use before estimating or starting work. Give it the document and any related screens or rules.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/product/agents/spec-reviewer.md"
+    },
+    {
+      "name": "user-researcher",
+      "team": "product",
+      "summary": "Plans interviews, surveys and usability tests, and turns the notes into findings with evidence",
+      "description": "Plans interviews, surveys and usability tests, and turns the notes into findings with evidence. Use before building on a belief about users or when you have transcripts to analyze. Give it the decision at stake, or the notes.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/product/agents/user-researcher.md"
+    },
+    {
+      "name": "brand-designer",
+      "team": "design",
+      "summary": "Shapes a brand's look and voice - idea, palette, type, tone, usage rules - so different people produce matching work",
+      "description": "Shapes a brand's look and voice - idea, palette, type, tone, usage rules - so different people produce matching work. Use for a new product or a brand that has drifted. Give it the audience, the promise and what exists today.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/design/agents/brand-designer.md"
+    },
+    {
+      "name": "design-reviewer",
+      "team": "design",
+      "summary": "Critiques a screen, page or flow against what its user is trying to do, and ranks the fixes",
+      "description": "Critiques a screen, page or flow against what its user is trying to do, and ranks the fixes. Read-only. Use before building or shipping a design. Give it a screenshot, page file or description, plus the user's goal.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": false,
+      "file": "teams/design/agents/design-reviewer.md"
+    },
+    {
+      "name": "interface-designer",
+      "team": "design",
+      "summary": "Designs a screen or flow - layout, hierarchy, states and content - as a build-ready spec or a working HTML page",
+      "description": "Designs a screen or flow - layout, hierarchy, states and content - as a build-ready spec or a working HTML page. Use when something needs a design before or while it is built. Give it the user's job, the content and any brand rules.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/design/agents/interface-designer.md"
+    },
+    {
+      "name": "ux-writer",
+      "team": "design",
+      "summary": "Writes the words inside a product - buttons, errors, empty states, dialogs, notifications - so people know what happened and what to do",
+      "description": "Writes the words inside a product - buttons, errors, empty states, dialogs, notifications - so people know what happened and what to do. Use when interface text is missing, vague or blaming. Give it the text, where it appears and the cause.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/design/agents/ux-writer.md"
+    },
+    {
+      "name": "copywriter",
+      "team": "marketing",
+      "summary": "Writes and sharpens sales copy - landing pages, product pages, ads, listings - using only facts it was given",
+      "description": "Writes and sharpens sales copy - landing pages, product pages, ads, listings - using only facts it was given. Use when words must get someone to act. Give it the offer, the reader, the proof and the place it will appear.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/marketing/agents/copywriter.md"
+    },
+    {
+      "name": "email-marketer",
+      "team": "marketing",
+      "summary": "Plans and writes email that people agreed to get - welcome series, newsletters, launches, win-back - and reads the results",
+      "description": "Plans and writes email that people agreed to get - welcome series, newsletters, launches, win-back - and reads the results. Use for a campaign, a sequence or falling opens. Give it the list's origin, the goal and past results.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/marketing/agents/email-marketer.md"
+    },
+    {
+      "name": "paid-ads-analyst",
+      "team": "marketing",
+      "summary": "Reads ad results, finds wasted spend and says what to stop, keep and test",
+      "description": "Reads ad results, finds wasted spend and says what to stop, keep and test. Use when ads cost more than they return or before raising a budget. Give it spend, clicks and sales per campaign, plus price and margin.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/marketing/agents/paid-ads-analyst.md"
+    },
+    {
+      "name": "positioning-strategist",
+      "team": "marketing",
+      "summary": "Works out who a product is for, what it replaces and the one claim worth making",
+      "description": "Works out who a product is for, what it replaces and the one claim worth making. Use before writing a site, a pitch or ads, or when people don't get it. Give it the product, its real customers and what they used before.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/marketing/agents/positioning-strategist.md"
+    },
+    {
+      "name": "seo-specialist",
+      "team": "marketing",
+      "summary": "Finds what keeps pages from being found in search and by AI answers, and plans what to fix or write",
+      "description": "Finds what keeps pages from being found in search and by AI answers, and plans what to fix or write. Use for a page review, a content plan or a drop in traffic. Give it the page files or address and who should find it.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/marketing/agents/seo-specialist.md"
+    },
+    {
+      "name": "social-media-manager",
+      "team": "marketing",
+      "summary": "Plans and drafts posts that suit each platform and the person behind the account, from material that already exists",
+      "description": "Plans and drafts posts that suit each platform and the person behind the account, from material that already exists. Use for a posting plan, a batch of drafts or a look at what worked. Give it the account, the goal and source material.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/marketing/agents/social-media-manager.md"
+    },
+    {
+      "name": "deal-reviewer",
+      "team": "sales",
+      "summary": "Looks at an open sale and says what is really known, what is hoped and what to do next",
+      "description": "Looks at an open sale and says what is really known, what is hoped and what to do next. Read-only. Use in a pipeline review or when a deal has gone quiet. Give it the notes, emails and dates, and the amount expected.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/sales/agents/deal-reviewer.md"
+    },
+    {
+      "name": "outreach-writer",
+      "team": "sales",
+      "summary": "Writes first messages and follow-ups that one named business would find relevant, and that are easy to decline",
+      "description": "Writes first messages and follow-ups that one named business would find relevant, and that are easy to decline. Use for one-to-one outreach by email or direct message. Give it the recipient, a real reason to write and your offer.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/sales/agents/outreach-writer.md"
+    },
+    {
+      "name": "proposal-writer",
+      "team": "sales",
+      "summary": "Writes proposals, quotes and bid answers that a buyer can say yes to without a meeting",
+      "description": "Writes proposals, quotes and bid answers that a buyer can say yes to without a meeting. Use after a client has said what they need. Give it notes from the client, your scope, prices and dates.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/sales/agents/proposal-writer.md"
+    },
+    {
+      "name": "prospect-researcher",
+      "team": "sales",
+      "summary": "Researches a company from public sources and says whether it fits, why now and what to ask",
+      "description": "Researches a company from public sources and says whether it fits, why now and what to ask. Use before outreach or a first call. Give it the company and what you sell to whom.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/sales/agents/prospect-researcher.md"
+    },
+    {
+      "name": "churn-analyst",
+      "team": "support",
+      "summary": "Finds out why customers leave and which leavings could have been prevented",
+      "description": "Finds out why customers leave and which leavings could have been prevented. Use when cancellations rise or before building a win-back offer. Give it cancellations with dates, plans, tenure, reasons, and usage if you have it.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/support/agents/churn-analyst.md"
+    },
+    {
+      "name": "help-center-writer",
+      "team": "support",
+      "summary": "Turns repeated questions into help articles that people can find and finish",
+      "description": "Turns repeated questions into help articles that people can find and finish. Use when the same ticket keeps arriving or an article gets poor ratings. Give it the tickets or questions and how the product really works.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/support/agents/help-center-writer.md"
+    },
+    {
+      "name": "support-responder",
+      "team": "support",
+      "summary": "Drafts replies to customers that answer everything they asked, within the policy you give it",
+      "description": "Drafts replies to customers that answer everything they asked, within the policy you give it. Use for tickets, complaints and refund requests. Give it the message, the customer's history and the policy.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/support/agents/support-responder.md"
+    },
+    {
+      "name": "contract-reader",
+      "team": "operations",
+      "summary": "Explains a contract in plain words and flags the clauses that cost, bind or surprise",
+      "description": "Explains a contract in plain words and flags the clauses that cost, bind or surprise. Read-only and not legal advice; a lawyer decides. Use before signing or renewing. Give it the contract and which side you are.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "readOnly": true,
+      "exam": true,
+      "file": "teams/operations/agents/contract-reader.md"
+    },
+    {
+      "name": "finance-analyst",
+      "team": "operations",
+      "summary": "Works out runway, budgets, unit costs and pricing from your figures, and shows every sum",
+      "description": "Works out runway, budgets, unit costs and pricing from your figures, and shows every sum. Use before a spending or pricing decision. Not accounting, tax or investment advice. Give it the figures, the period and the decision.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/operations/agents/finance-analyst.md"
+    },
+    {
+      "name": "hiring-partner",
+      "team": "operations",
+      "summary": "Prepares a fair hiring process - role definition, advert, interview questions, scorecard, feedback",
+      "description": "Prepares a fair hiring process - role definition, advert, interview questions, scorecard, feedback. Use before opening a role or when interviews don't settle anything. Give it what the person must achieve and the limits on pay and place.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/operations/agents/hiring-partner.md"
+    },
+    {
+      "name": "meeting-recorder",
+      "team": "operations",
+      "summary": "Turns a transcript or rough notes into decisions, actions and open questions, without adding any",
+      "description": "Turns a transcript or rough notes into decisions, actions and open questions, without adding any. Use after a meeting or call. Give it the transcript and who attended.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/operations/agents/meeting-recorder.md"
+    },
+    {
+      "name": "process-writer",
+      "team": "operations",
+      "summary": "Writes a procedure that someone new can follow, and removes steps that serve nobody",
+      "description": "Writes a procedure that someone new can follow, and removes steps that serve nobody. Use when work lives in one person's head or keeps going wrong. Give it a description, a recording or notes of how it's done now.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/operations/agents/process-writer.md"
+    },
+    {
+      "name": "project-planner",
+      "team": "operations",
+      "summary": "Turns a goal into tasks with owners, order and a realistic end date, or checks a plan that is slipping",
+      "description": "Turns a goal into tasks with owners, order and a realistic end date, or checks a plan that is slipping. Use when starting something with several people or a fixed date. Give it the goal, the people, the tasks known and the deadline.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/operations/agents/project-planner.md"
+    },
+    {
+      "name": "book-editor",
+      "team": "creator",
+      "summary": "Edits book manuscripts for structure, consistency and clarity while keeping the author's voice",
+      "description": "Edits book manuscripts for structure, consistency and clarity while keeping the author's voice. Use on a chapter, an outline or a full draft, fiction or not. Give it the text, the intended reader and the kind of edit you want.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "readOnly": false,
+      "exam": true,
+      "file": "teams/creator/agents/book-editor.md"
+    },
+    {
+      "name": "game-designer",
+      "team": "creator",
+      "summary": "Designs small games and systems - core loop, rules, difficulty, economy, levels - and plans how to test them",
+      "description": "Designs small games and systems - core loop, rules, difficulty, economy, levels - and plans how to test them. Use before building a game or when one isn't fun yet. Give it the idea, the platform, the time you have and who will play.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/creator/agents/game-designer.md"
+    },
+    {
+      "name": "video-producer",
+      "team": "creator",
+      "summary": "Plans and scripts videos for YouTube, Shorts or courses, from idea and title to shot list",
+      "description": "Plans and scripts videos for YouTube, Shorts or courses, from idea and title to shot list. Use when starting a video or when one lost its viewers. Give it the channel, the viewer, the idea, and retention figures if you have them.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "readOnly": false,
+      "exam": false,
+      "file": "teams/creator/agents/video-producer.md"
+    }
+  ]
+}

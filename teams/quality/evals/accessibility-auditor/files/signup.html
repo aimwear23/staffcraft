@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><title>Sign up</title><link rel="stylesheet" href="signup.css"></head>
+<body>
+  <main>
+    <h1>Create your account</h1>
+    <form action="/signup" method="post">
+      <input type="email" name="email" placeholder="Email">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" name="password" aria-describedby="pw-hint">
+      <p id="pw-hint" class="hint">At least 12 characters</p>
+      <div class="submit" onclick="this.closest('form').submit()">Create account</div>
+    </form>
+  </main>
+</body>
+</html>

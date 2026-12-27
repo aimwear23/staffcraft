@@ -1,0 +1,27 @@
+{
+  "name": "staffcraft",
+  "version": "0.1.0",
+  "description": "All 52 staffcraft agents in 11 teams, with a skill that picks and chains them.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents"
+  ],
+  "dependencies": [
+    "staffcraft-engineering",
+    "staffcraft-quality",
+    "staffcraft-security",
+    "staffcraft-data",
+    "staffcraft-product",
+    "staffcraft-design",
+    "staffcraft-marketing",
+    "staffcraft-sales",
+    "staffcraft-support",
+    "staffcraft-operations",
+    "staffcraft-creator"
+  ]
+}

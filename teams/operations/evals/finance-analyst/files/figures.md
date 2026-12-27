@@ -1,0 +1,6 @@
+- Bank account: $84,000
+- Of that, $12,000 is sales tax we collected and pay on 20 March
+- Invoice sent to Orbit Ltd: $15,000, not paid yet, they are 40 days late
+- Monthly costs: $21,000
+- Monthly income: $9,000, steady
+- Insurance: $6,000, once a year, due in May

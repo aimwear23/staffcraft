@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-data",
+  "version": "0.1.0",
+  "description": "Numbers you can act on: data-analyst, data-engineer, experiment-analyst, sql-reviewer.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "data"
+  ]
+}

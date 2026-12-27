@@ -1,0 +1,17 @@
+{
+  "name": "staffcraft",
+  "version": "0.1.0",
+  "description": "A staff of AI agents for Claude Code, Codex, Gemini CLI, Copilot, Cursor and OpenCode, with tests.",
+  "type": "module",
+  "license": "MIT",
+  "author": "aimwear23",
+  "repository": "github:aimwear23/staffcraft",
+  "engines": { "node": ">=18.3" },
+  "bin": { "staffcraft": "bin/staffcraft.mjs" },
+  "files": ["bin", "lib", "teams", "!teams/*/evals"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/build.mjs --check && node scripts/lint.mjs && node --test test/staffcraft.test.mjs"
+  }
+}

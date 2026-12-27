@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-engineering",
+  "version": "0.1.0",
+  "description": "Design and build software: ai-engineer, backend-engineer, database-engineer, frontend-engineer, mobile-engineer, platform-engineer, software-architect, technical-writer.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "engineering"
+  ]
+}

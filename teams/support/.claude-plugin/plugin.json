@@ -1,0 +1,15 @@
+{
+  "name": "staffcraft-support",
+  "version": "0.1.0",
+  "description": "Answers customers can use: churn-analyst, help-center-writer, support-responder.",
+  "author": {
+    "name": "aimwear23"
+  },
+  "repository": "https://github.com/aimwear23/staffcraft",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "support"
+  ]
+}
